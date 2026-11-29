@@ -1,0 +1,3 @@
+# 0004 — Optional location for the demo
+
+Android and iOS platform projects and foreground location declarations are now present. Location is requested only when the user selects it; manual city search remains available without permission. The device position is compared locally with the centres of Madrid and Valencia within a 30 km radius. This is a demo coverage approximation, not reverse geocoding or a distance-ranked search. No coordinates are sent to a server. Denial, disabled services, timeouts and unsupported areas leave manual search available. Location settings can be opened from the app. Validate the permission flow on Android and iOS devices before release.
