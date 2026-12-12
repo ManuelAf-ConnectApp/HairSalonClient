@@ -15,39 +15,37 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Ajustes')),
+      appBar: AppBar(title: Text(strings.text('settings'))),
       body: ListView(
         children: [
-          const _SectionHeader('Preferencias'),
+          _SectionHeader(strings.text('preferences')),
           ListTile(
             leading: const Icon(Icons.location_city_outlined),
-            title: const Text('Ciudad preferida'),
-            subtitle: const Text('Usada como alternativa a la ubicación.'),
+            title: Text(strings.text('preferredCity')),
+            subtitle: Text(strings.text('cityFallback')),
             onTap: () => _editCity(context),
           ),
           ListTile(
             leading: const Icon(Icons.location_on_outlined),
-            title: const Text('Permiso de ubicación'),
-            subtitle: const Text('Gestionar en los ajustes del dispositivo.'),
+            title: Text(strings.text('locationPermission')),
+            subtitle: Text(strings.text('manageDeviceSettings')),
             onTap: () async {
               final opened = await Geolocator.openAppSettings();
               if (!opened && context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                  content: Text(
-                      'Abre los ajustes de la aplicación en tu dispositivo.'),
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                  content: Text(strings.text('openDeviceSettings')),
                 ));
               }
             },
           ),
           ListTile(
             leading: const Icon(Icons.notifications_none_outlined),
-            title: const Text('Notificaciones'),
-            subtitle: const Text('No disponibles en modo demostración.'),
+            title: Text(strings.text('notifications')),
+            subtitle: Text(strings.text('notAvailableDemo')),
             onTap: () => _showPermissionInfo(
               context,
-              title: 'Notificaciones',
-              message:
-                  'No hay recordatorios ni notificaciones push configuradas en esta demo.',
+              title: strings.text('notifications'),
+              message: strings.text('notificationInfo'),
             ),
           ),
           ListTile(
@@ -62,30 +60,30 @@ class SettingsPage extends StatelessWidget {
             subtitle: Text(_themeName(context)),
             onTap: () => _selectTheme(context),
           ),
-          const _SectionHeader('Información'),
+          _SectionHeader(strings.text('information')),
           ListTile(
             leading: const Icon(Icons.info_outline),
-            title: const Text('Versión'),
+            title: Text(strings.text('version')),
             subtitle: const Text('0.1.0+1 demo'),
             onTap: () => showAboutDialog(
               context: context,
               applicationName: 'Hair Salon Client',
               applicationVersion: '0.1.0+1 demo',
-              applicationLegalese: 'Aplicación de demostración sin backend.',
+              applicationLegalese: strings.text('demoLegal'),
             ),
           ),
           ListTile(
             leading: const Icon(Icons.article_outlined),
-            title: const Text('Licencias de código abierto'),
+            title: Text(strings.text('licenses')),
             onTap: () => showLicensePage(
               context: context,
               applicationName: 'Hair Salon Client',
             ),
           ),
-          const _SectionHeader('Cuenta'),
+          _SectionHeader(strings.text('account')),
           ListTile(
             leading: const Icon(Icons.logout),
-            title: const Text('Cerrar sesión'),
+            title: Text(strings.text('signOut')),
             onTap: () => _confirmSignOut(context),
           ),
           ListTile(
@@ -94,10 +92,10 @@ class SettingsPage extends StatelessWidget {
               color: Theme.of(context).colorScheme.error,
             ),
             title: Text(
-              'Borrar cuenta demo',
+              strings.text('deleteDemoAccount'),
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
-            subtitle: const Text('Elimina los datos guardados en esta sesión.'),
+            subtitle: Text(strings.text('deleteSessionData')),
             onTap: () => _confirmDeleteAccount(context),
           ),
         ],
@@ -172,6 +170,7 @@ class SettingsPage extends StatelessWidget {
   }
 
   Future<void> _editCity(BuildContext context) async {
+    final strings = AppLocalizations.of(context);
     final repository = context.read<AuthRepository>();
     try {
       final profile = await repository.getProfile();
@@ -180,21 +179,21 @@ class SettingsPage extends StatelessWidget {
       final city = await showDialog<String>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Ciudad preferida'),
+          title: Text(strings.text('preferredCity')),
           content: TextField(
             controller: controller,
             autofocus: true,
-            decoration: const InputDecoration(labelText: 'Ciudad'),
+            decoration: InputDecoration(labelText: strings.text('city')),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancelar'),
+              child: Text(strings.text('cancel')),
             ),
             FilledButton(
               onPressed: () =>
                   Navigator.pop(dialogContext, controller.text.trim()),
-              child: const Text('Guardar'),
+              child: Text(strings.text('save')),
             ),
           ],
         ),
@@ -204,14 +203,14 @@ class SettingsPage extends StatelessWidget {
       await repository.updateProfile(profile.copyWith(city: city));
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Ciudad preferida actualizada.')),
+          SnackBar(content: Text(strings.text('cityUpdated'))),
         );
       }
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No se ha podido actualizar la ciudad preferida.'),
+          SnackBar(
+            content: Text(strings.text('cityUpdateFailed')),
           ),
         );
       }
@@ -231,26 +230,27 @@ class SettingsPage extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Entendido'),
+              child: Text(AppLocalizations.of(context).text('understood')),
             ),
           ],
         ),
       );
 
   Future<void> _confirmSignOut(BuildContext context) async {
+    final strings = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('¿Cerrar sesión?'),
-        content: const Text('Volverás a la pantalla de acceso.'),
+        title: Text(strings.text('signOutQuestion')),
+        content: Text(strings.text('signOutInfo')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancelar'),
+            child: Text(strings.text('cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Cerrar sesión'),
+            child: Text(strings.text('signOut')),
           ),
         ],
       ),
@@ -261,6 +261,7 @@ class SettingsPage extends StatelessWidget {
   }
 
   Future<void> _confirmDeleteAccount(BuildContext context) async {
+    final strings = AppLocalizations.of(context);
     final controller = TextEditingController();
     final confirmed = await showDialog<bool>(
       context: context,
@@ -270,28 +271,27 @@ class SettingsPage extends StatelessWidget {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Solo se borrarán los datos en memoria de esta sesión. No existe una cuenta remota ni copias de seguridad.',
-              ),
+              Text(strings.text('deleteAccountInfo')),
               const SizedBox(height: 12),
               TextField(
                 controller: controller,
                 onChanged: (_) => setDialogState(() {}),
-                decoration: const InputDecoration(
-                    labelText: 'Escribe BORRAR para confirmar'),
+                decoration: InputDecoration(
+                    labelText: strings.text('deleteConfirmation')),
               ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancelar'),
+              child: Text(strings.text('cancel')),
             ),
             FilledButton(
-              onPressed: controller.text == 'BORRAR'
-                  ? () => Navigator.pop(dialogContext, true)
-                  : null,
-              child: const Text('Borrar cuenta'),
+              onPressed:
+                  controller.text == strings.text('deleteConfirmationWord')
+                      ? () => Navigator.pop(dialogContext, true)
+                      : null,
+              child: Text(strings.text('deleteAccount')),
             ),
           ],
         ),

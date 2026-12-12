@@ -35,4 +35,29 @@ void main() {
 
     expect(find.text('Email o contraseña incorrectos.'), findsOneWidget);
   });
+
+  testWidgets('English settings use the translated deletion confirmation',
+      (tester) async {
+    await tester.pumpWidget(const HairSalonClientApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Iniciar sesión'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ajustes').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Idioma'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Preferred city'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Delete demo account'), 300);
+    await tester.tap(find.text('Delete demo account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Type DELETE to confirm'), findsOneWidget);
+    final deleteButton = find.widgetWithText(FilledButton, 'Delete account');
+    expect(tester.widget<FilledButton>(deleteButton).onPressed, isNull);
+    await tester.enterText(find.byType(TextField).last, 'DELETE');
+    await tester.pump();
+    expect(tester.widget<FilledButton>(deleteButton).onPressed, isNotNull);
+  });
 }
