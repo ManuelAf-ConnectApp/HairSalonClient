@@ -7,6 +7,8 @@ features demo authentication, salon search, and in-memory bookings.
 The app is an MVP with fictional salon data and no backend. It is prepared for
 a future REST integration with Hair Salon Management.
 
+[Leer en español](README.es.md)
+
 ## Current scope
 
 - Demo login and registration with inline validation, plus a clearly labelled
@@ -23,28 +25,52 @@ a future REST integration with Hair Salon Management.
   Device permission settings are accessible from the app.
 - Session bookings are cleared on sign-out or demo account deletion.
 - Configurable mock failures for offline, timeout and internal-error scenarios.
-- Spanish Material 3 user interface and Clean Architecture repository boundary.
-- Spanish/English localization infrastructure; navigation and authentication
-  chrome are translated first while remaining feature copy is being migrated.
+- Material 3 interface with a Clean Architecture repository boundary.
+- Spanish and English navigation, parts of authentication, and settings,
+  including the account-deletion confirmation. Other feature screens and
+  error messages are not yet fully translated.
 
 Demo accounts and bookings exist only in memory and are lost when the app is
 restarted. There are no real payments, notifications, emails, or remote services.
 
-## Requirements and commands
+## Requirements and setup
 
 This repository declares Dart `>=3.1.5 <4.0.0`; use a compatible stable Flutter
 SDK.
 
 ```bash
 flutter pub get
-dart format --output=none --set-exit-if-changed .
-flutter analyze
-flutter test
 flutter run
 ```
 
 Demo login: `demo@hairsalon.app` / `Demo1234`. This is public mock data, not a
-real account. See [README.es.md](README.es.md), [architecture](docs/architecture.md),
-[API contract](docs/api-contract.md),
-[Hair Salon Management mapping](docs/hair-salon-management-mapping.md), and
-[privacy limits](docs/privacy-security.md), and [MVP status](docs/status.md).
+real account.
+
+## Validation
+
+Run the same formatting, analysis, and unit/widget checks as CI:
+
+```bash
+dart format --output=none --set-exit-if-changed lib test integration_test
+flutter analyze --no-fatal-infos
+flutter test
+```
+
+Analysis reports informational SDK deprecations without failing CI; warnings
+and errors still fail it. The booking integration flow and permission,
+accessibility, and device behavior still need validation on Android and iOS.
+See the [MVP status](docs/status.md) for the recorded results and outstanding
+work.
+
+## Documentation and next steps
+
+- [Architecture and booking flow](docs/architecture.md)
+- [Future API contract](docs/api-contract.md)
+- [Hair Salon Management integration mapping](docs/hair-salon-management-mapping.md)
+- [Privacy and security limits](docs/privacy-security.md)
+- [Roadmap and acceptance criteria](PROJECT.md)
+
+Remaining work includes completing English translations, validating the MVP
+flows and delivery setup, and confirming CI after changes. Production use
+would also require a backend with real authentication, persistent storage,
+authorization, and server-side booking concurrency control.
